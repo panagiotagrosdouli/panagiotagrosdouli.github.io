@@ -35,6 +35,14 @@ header{border-bottom:1px solid var(--line)}.topbar{display:flex;justify-content:
 .study--no-visual .study-body{padding-top:28px}
 .evidence-note{margin-top:22px;border-top:1px solid var(--line);padding-top:14px;color:var(--muted);font-size:13px}
 @media(max-width:800px){.study--feature{grid-template-columns:1fr}.study--feature .evidence-figure{border-right:0;border-bottom:1px solid var(--line);padding:16px}.study--feature .evidence-figure img{height:230px}.evidence-figure{min-height:210px}.evidence-figure img{height:170px}}
+
+/* Text-only project spans both columns; the missing plot is stated plainly. */
+.study--no-visual{grid-column:1/-1}
+.study--no-visual .study-body{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);column-gap:36px;align-items:start;padding:26px 30px 18px}
+.study--no-visual .study-body>.index,.study--no-visual .study-body>h3,.study--no-visual .study-body>.meta,.study--no-visual .study-body>.tag-row,.study--no-visual .study-body>.more{grid-column:1}
+.study--no-visual .study-body>p:not(.meta),.study--no-visual>.evidence-note{grid-column:2}
+.study--no-visual>.evidence-note{margin:0 30px 24px;border-top:0;padding:0}
+@media(max-width:800px){.study--no-visual .study-body{grid-template-columns:1fr;column-gap:0;padding:20px}.study--no-visual .study-body>*{grid-column:1!important}.study--no-visual>.evidence-note{grid-column:1;margin:0 20px 20px}}
 </style>
 </head>
 <body>
