@@ -15,13 +15,13 @@ def finite(v):
     return float(v) if math.isfinite(v) else None
 
 class Telemetry(Node):
-    def __init__(self):
+    def __init__(self, namespace=''):
         super().__init__('personal_robot_telemetry')
         self.lock = threading.Lock()
         self.samples = {}
-        self.create_subscription(Odometry, '/odom', self.odom, qos_profile_sensor_data)
-        self.create_subscription(LaserScan, '/scan', self.scan, qos_profile_sensor_data)
-        self.create_subscription(BatteryState, '/battery_state', self.battery, qos_profile_sensor_data)
+        self.create_subscription(Odometry, namespace + '/odom', self.odom, qos_profile_sensor_data)
+        self.create_subscription(LaserScan, namespace + '/scan', self.scan, qos_profile_sensor_data)
+        self.create_subscription(BatteryState, namespace + '/battery_state', self.battery, qos_profile_sensor_data)
 
     def store(self, key, data):
         with self.lock:
@@ -60,15 +60,16 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--source', choices=['simulation','hardware-unverified'], required=True)
     parser.add_argument('--port', type=int, default=8765)
+    parser.add_argument('--namespace', choices=['', '/personal_robot_sim'], default='')
     args = parser.parse_args()
     rclpy.init(args=[])
-    node = Telemetry()
+    node = Telemetry(args.namespace)
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
             if self.path == '/':
                 data, kind = PAGE.encode(), 'text/html; charset=utf-8'
             elif self.path == '/api/telemetry':
-                data = json.dumps({'declared_source': args.source, 'channels': node.snapshot()}, allow_nan=False).encode()
+                data = json.dumps({'declared_source': args.source, 'namespace': args.namespace, 'channels': node.snapshot()}, allow_nan=False).encode()
                 kind = 'application/json'
             else:
                 self.send_error(404)
