@@ -109,10 +109,10 @@ gz sim -r synthetic-world.sdf
 Terminal 2 (one-way bridges):
 
 ```bash
-ros2 run ros_gz_bridge parameter_bridge \\
- '/personal_robot_sim/odom@nav_msgs/msg/Odometry[gz.msgs.Odometry' \\
- '/personal_robot_sim/scan@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan' \\
- '/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock' \\
+ros2 run ros_gz_bridge parameter_bridge \
+ '/personal_robot_sim/odom@nav_msgs/msg/Odometry[gz.msgs.Odometry' \
+ '/personal_robot_sim/scan@sensor_msgs/msg/LaserScan[gz.msgs.LaserScan' \
+ '/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock' \
  '/personal_robot_sim/cmd_vel@geometry_msgs/msg/Twist]gz.msgs.Twist'
 ```
 
@@ -121,6 +121,14 @@ Terminal 3, from the robotics directory:
 ```bash
 python sim_mission.py --run-simulation --mode history_aware --output history-mission.json
 ```
+
+Optional terminal 4: run the existing read-only dashboard in the same ROS domain:
+
+```bash
+python telemetry.py --source simulation --namespace /personal_robot_sim
+```
+
+Open http://127.0.0.1:8765 to inspect live odometry and LiDAR. No battery publisher is included.
 
 Restart the world at its initial pose before comparing with `--mode shortest`. Check the generated outcome, trace, waypoints, and stopping reason. The follower has bounded commands, a startup timeout, an overall timeout, a forward-range check and stop-on-stale logic. It is **not** a certified collision-avoidance controller or a replacement for a hardware E-stop. Do not bridge these topics to motors. Ctrl+C is the local operator stop; if the controller or bridge is killed abruptly, stop/pause Gazebo separately. Simulation logs are not proof of hardware measurements.
 
